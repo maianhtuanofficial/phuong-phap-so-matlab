@@ -239,6 +239,20 @@
       color: #fff;
       border-color: var(--warn);
     }
+    .nav-tab-exam {
+      color: #059669;
+      border-color: rgba(5, 150, 105, 0.35);
+      background: rgba(16, 185, 129, 0.1);
+    }
+    [data-theme="dark"] .nav-tab-exam {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+    }
+    .nav-tab-exam.active {
+      background: linear-gradient(135deg, #059669, #0d9488);
+      color: #fff;
+      border-color: transparent;
+    }
     .topbar-right {
       display: flex;
       align-items: center;
@@ -1982,6 +1996,61 @@
       line-height: 1.58;
     }
 
+    /* ===== EXAM BAI 1 (5D) DRILL VIEW ===== */
+    .exam-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .exam-card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 15px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      transition: border-color .2s;
+    }
+    .exam-card.passed {
+      border-color: rgba(16, 185, 129, 0.55);
+    }
+    .exam-card.hidden { display: none; }
+    .exam-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .exam-pass-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: .76rem;
+      font-weight: 800;
+      background: var(--card-soft);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+    .exam-card.passed .exam-pass-badge {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: rgba(22, 163, 74, 0.4);
+    }
+    .exam-prompt {
+      font-size: .94rem;
+      margin: 6px 0 8px;
+      color: var(--ink);
+    }
+    .exam-tip {
+      font-size: .84rem;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--ink);
+      margin-bottom: 12px;
+      border-left: 3px solid var(--accent);
+    }
+
     /* ===== EXERCISES TAB ===== */
     .ex-shell {
       max-width: 1080px;
@@ -2306,7 +2375,7 @@
       </div>
     </div>
     <nav class="nav-tabs" id="top-nav-tabs">
-      <button class="nav-tab active" data-view="topic-1"><span class="tab-num">01</span><span class="tab-label">Phi tuyến</span></button><button class="nav-tab" data-view="topic-2"><span class="tab-num">02</span><span class="tab-label">Hệ ĐSTT</span></button><button class="nav-tab" data-view="topic-3"><span class="tab-num">03</span><span class="tab-label">Nội suy</span></button><button class="nav-tab" data-view="topic-4"><span class="tab-num">04</span><span class="tab-label">Tích phân</span></button><button class="nav-tab" data-view="topic-5"><span class="tab-num">05</span><span class="tab-label">PTVP (ODE)</span></button><button class="nav-tab nav-tab-lab" data-view="matlab-lab"><span class="tab-icon">▶</span><span class="tab-label">MATLAB Lab</span></button><button class="nav-tab nav-tab-quiz" data-view="master-quiz"><span class="tab-icon">✓</span><span class="tab-label">Trắc nghiệm</span></button>
+      <button class="nav-tab active" data-view="topic-1"><span class="tab-num">01</span><span class="tab-label">Phi tuyến</span></button><button class="nav-tab" data-view="topic-2"><span class="tab-num">02</span><span class="tab-label">Hệ ĐSTT</span></button><button class="nav-tab" data-view="topic-3"><span class="tab-num">03</span><span class="tab-label">Nội suy</span></button><button class="nav-tab" data-view="topic-4"><span class="tab-num">04</span><span class="tab-label">Tích phân</span></button><button class="nav-tab" data-view="topic-5"><span class="tab-num">05</span><span class="tab-label">PTVP (ODE)</span></button><button class="nav-tab nav-tab-lab" data-view="matlab-lab"><span class="tab-icon">▶</span><span class="tab-label">MATLAB Lab</span></button><button class="nav-tab nav-tab-exam" data-view="exam-bai1"><span class="tab-icon">🎯</span><span class="tab-label">Ôn thi (5đ)</span></button><button class="nav-tab nav-tab-quiz" data-view="master-quiz"><span class="tab-icon">✓</span><span class="tab-label">Trắc nghiệm</span></button>
     </nav>
     <div class="topbar-right">
       <button class="sidebar-toggle-btn" id="sidebar-toggle" title="Ẩn / Hiện Mục lục">☰ Mục lục</button>
@@ -5757,6 +5826,35 @@ plot(t, Y(1,:), 'b-', t, Y(2,:), 'r--'); grid on;</code></pre>
         </details>
       </div>
 
+      <!-- EXAM BAI 1 (5D) VIEW -->
+      <div class="view-panel" id="view-exam-bai1">
+        <div class="exam-shell">
+          <div class="topic-banner" style="background:linear-gradient(135deg,#065f46,#059669 55%,#0d9488);">
+            <div class="topic-banner-badge">Bám sát Ma trận Đề thi • Phần 1: Bài 1 (5 điểm)</div>
+            <h1>🎯 Ôn thi Bài 1 (5 điểm) — Đủ 13 dạng trọng tâm (C1 → C5)</h1>
+            <p>Tổng hợp toàn bộ các dạng có thể ra trong <strong>Bài 1 (5đ)</strong>: Chia đôi, Tiếp tuyến, Định thức &amp; Giải hệ Khử Gauss, Jacobi, Lũy thừa &amp; Thương Rayleigh, Lagrange, Newton, Hình thang, Simpson 1/3, Monte-Carlo 1D, Euler &amp; Heun. Tự code &amp; chấm điểm trực tiếp từng dạng!</p>
+          </div>
+
+          <div class="quiz-toolbar">
+            <div class="quiz-filters" id="exam-b1-filters">
+              <button type="button" class="ex-pill active" data-echap="ALL">Tất cả (13 dạng)</button>
+              <button type="button" class="ex-pill" data-echap="1">Chương 1 (2)</button>
+              <button type="button" class="ex-pill" data-echap="2">Chương 2 (4)</button>
+              <button type="button" class="ex-pill" data-echap="3">Chương 3 (2)</button>
+              <button type="button" class="ex-pill" data-echap="4">Chương 4 (3)</button>
+              <button type="button" class="ex-pill" data-echap="5">Chương 5 (2)</button>
+            </div>
+            <div class="quiz-stats">
+              <span class="score-pill" id="exam-b1-score">Đã qua: 0 / 13 dạng</span>
+              <button type="button" class="btn" id="exam-b1-reset-all">↺ Đặt lại tiến độ</button>
+            </div>
+          </div>
+
+          <div class="progress-track"><div class="progress-fill" id="exam-b1-progress"></div></div>
+          <div id="exam-b1-list"></div>
+        </div>
+      </div>
+
       <!-- MASTER QUIZ VIEW -->
       <div class="view-panel" id="view-master-quiz">
         <div class="quiz-shell">
@@ -7741,6 +7839,226 @@ plot(t, Y(1,:), 'b-', t, Y(2,:), 'r--'); grid on;</code></pre>
       pre.parentNode.replaceChild(wrap, pre);
       syncMini();
     });
+
+    // ---- EXAM BAI 1 (5D) DRILL CONTROLLER ----
+    const EXAM_B1 = [{"id": "b1_c1_bisection", "chapter": 1, "title": "C1.1 — Chia đôi (Bisection Method)", "prompt": "Giải phương trình <code>x·e<sup>x</sup> − 2 = 0</code> trên đoạn <code>[0, 1]</code> bằng phương pháp <strong>Chia đôi</strong> với sai số <code>tol = 1e-6</code>. In ra nghiệm <code>c</code> và số bước lặp <code>k</code>.", "tip": "Nhớ kiểm tra <code>f(a)*f(c) &lt; 0</code> để giữ nghiệm trong đoạn đổi dấu; dừng khi <code>abs(f(c)) &lt; tol</code> hoặc <code>(b-a)/2 &lt; tol</code>.", "starter": "clc; clear;\n% Bai 1 (C1.1): Giai x*exp(x) - 2 = 0 tren [0, 1] bang Chia doi (tol = 1e-6)\nf = @(x) x.*exp(x) - 2;\na = 0; b = 1; tol = 1e-6;\n\n% >> Tu viet thuat toan Chia doi ben duoi:\n", "solution": "clc; clear;\nf = @(x) x.*exp(x) - 2;\na = 0; b = 1; tol = 1e-6;\nfor k = 1:100\n    c = (a + b) / 2;\n    if abs(f(c)) < tol || (b - a)/2 < tol\n        break;\n    end\n    if f(a)*f(c) < 0\n        b = c;\n    else\n        a = c;\n    end\nend\nfprintf('Chia doi: x = %.6f (sau %d buoc)\\n', c, k);", "check": {"label": "Nghiệm đúng x* ≈ 0.852606", "targets": [0.8526055], "tol": 0.0001}}, {"id": "b1_c1_newton", "chapter": 1, "title": "C1.2 — Tiếp tuyến (Newton-Raphson Method)", "prompt": "Giải phương trình <code>x·e<sup>x</sup> − 2 = 0</code> bằng phương pháp <strong>Tiếp tuyến (Newton-Raphson)</strong> với điểm xuất phát <code>x = 1</code>, sai số <code>tol = 1e-9</code>.", "tip": "Đạo hàm của <code>x·eˣ − 2</code> là <code>f'(x) = (x + 1)·eˣ</code>. Công thức lặp: <code>x_new = x - f(x)/df(x)</code>.", "starter": "clc; clear;\n% Bai 1 (C1.2): Giai x*exp(x) - 2 = 0 bang Tiep tuyen (x0 = 1, tol = 1e-9)\nf  = @(x) x.*exp(x) - 2;\ndf = @(x) (x + 1).*exp(x);\nx = 1; tol = 1e-9;\n\n% >> Tu viet vong lap Newton-Raphson ben duoi:\n", "solution": "clc; clear;\nf  = @(x) x.*exp(x) - 2;\ndf = @(x) (x + 1).*exp(x);\nx = 1; tol = 1e-9;\nfor k = 1:50\n    x_new = x - f(x) / df(x);\n    if abs(x_new - x) < tol\n        x = x_new; break;\n    end\n    x = x_new;\nend\nfprintf('Tiep tuyen: x = %.9f (sau %d buoc)\\n', x, k);", "check": {"label": "Nghiệm đúng x* ≈ 0.852605502", "targets": [0.852605502], "tol": 1e-05}}, {"id": "b1_c2_det", "chapter": 2, "title": "C2.1 — Tính định thức ma trận bằng Khử Gauss", "prompt": "Tính định thức <code>det(A)</code> của ma trận <code>A = [2 1 -1; -3 -1 2; -2 1 2]</code> bằng <strong>thuật toán Khử Gauss</strong> (đưa về ma trận tam giác trên rồi nhân đường chéo chính).", "tip": "Khử xuôi 3 vòng <code>k = 1:n-1</code>, <code>i = k+1:n</code>, <code>j = k:n</code>. Sau đó <code>det_A = prod(diag(A))</code>.", "starter": "clc; clear;\n% Bai 1 (C2.1): Tinh dinh thuc det(A) bang Khu Gauss\nA = [2 1 -1; -3 -1 2; -2 1 2];\nn = size(A, 1);\n\n% >> Tu viet code khu Gauss va tinh det_A ben duoi:\n", "solution": "clc; clear;\nA = [2 1 -1; -3 -1 2; -2 1 2];\nn = size(A, 1);\nfor k = 1:n-1\n    for i = k+1:n\n        m = A(i,k) / A(k,k);\n        for j = k:n\n            A(i,j) = A(i,j) - m * A(k,j);\n        end\n    end\nend\ndet_A = prod(diag(A));\nfprintf('det(A) = %.4f\\n', det_A);", "check": {"label": "Định thức det(A) = -1", "targets": [-1.0], "tol": 0.001}}, {"id": "b1_c2_gauss", "chapter": 2, "title": "C2.2 — Giải hệ PTĐSTT bằng Khử Gauss", "prompt": "Giải hệ <code>Ax = b</code> với <code>A = [2 1 -1; -3 -1 2; -2 1 2]</code>, <code>b = [8; -11; -3]</code> bằng <strong>Khử Gauss + Thế ngược</strong>.", "tip": "Ghép ma trận mở rộng <code>M = [A b]</code>. Khử xuôi cho <code>j = k:n+1</code>, sau đó thế ngược <code>i = n:-1:1</code>.", "starter": "clc; clear;\n% Bai 1 (C2.2): Giai he Ax = b bang Khu Gauss\nA = [2 1 -1; -3 -1 2; -2 1 2];\nb = [8; -11; -3];\nn = length(b);\nM = [A b];\n\n% >> Tu viet code Khu Gauss + The nguoc ben duoi:\n", "solution": "clc; clear;\nA = [2 1 -1; -3 -1 2; -2 1 2];\nb = [8; -11; -3];\nn = length(b);\nM = [A b];\nfor k = 1:n-1\n    for i = k+1:n\n        m = M(i,k) / M(k,k);\n        for j = k:n+1\n            M(i,j) = M(i,j) - m * M(k,j);\n        end\n    end\nend\nx = zeros(n, 1);\nfor i = n:-1:1\n    s = M(i, n+1);\n    for j = i+1:n\n        s = s - M(i,j) * x(j);\n    end\n    x(i) = s / M(i,i);\nend\nfprintf('Nghiem x = [%.4f, %.4f, %.4f]\\n', x(1), x(2), x(3));", "check": {"label": "Nghiệm đúng x = [2, 3, -1]", "targets": [2.0, 3.0, -1.0], "tol": 0.001}}, {"id": "b1_c2_jacobi", "chapter": 2, "title": "C2.3 — Giải hệ PTĐSTT bằng Lặp Jacobi", "prompt": "Giải hệ chéo trội <code>Ax = b</code> với <code>A = [5 -2 3; -3 9 1; 2 -1 -7]</code>, <code>b = [-1; 2; 3]</code> bằng <strong>Lặp Jacobi</strong> với sai số <code>tol = 1e-6</code> (khởi tạo <code>x = zeros(3, 1)</code>).", "tip": "Jacobi phải giữ <code>x_old = x</code> ở đầu mỗi bước lặp và tính toàn bộ <code>x(i)</code> mới dựa trên <code>x_old(j)</code> (với <code>j ~= i</code>).", "starter": "clc; clear;\n% Bai 1 (C2.3): Giai he Ax = b bang Lap Jacobi (tol = 1e-6)\nA = [5 -2 3; -3 9 1; 2 -1 -7];\nb = [-1; 2; 3];\nn = length(b); tol = 1e-6;\nx = zeros(n, 1);\n\n% >> Tu viet vong lap Jacobi ben duoi:\n", "solution": "clc; clear;\nA = [5 -2 3; -3 9 1; 2 -1 -7];\nb = [-1; 2; 3];\nn = length(b); tol = 1e-6;\nx = zeros(n, 1);\nfor k = 1:100\n    x_old = x;\n    for i = 1:n\n        s = 0;\n        for j = 1:n\n            if j ~= i, s = s + A(i,j) * x_old(j); end\n        end\n        x(i) = (b(i) - s) / A(i,i);\n    end\n    if norm(x - x_old, inf) < tol, break; end\nend\nfprintf('Jacobi (%d buoc): [%.6f, %.6f, %.6f]\\n', k, x(1), x(2), x(3));", "check": {"label": "Nghiệm x ≈ [0.18612, 0.33123, -0.42271]", "targets": [0.18612, 0.33123, -0.42271], "tol": 0.001}}, {"id": "b1_c2_power", "chapter": 2, "title": "C2.4 — Trị riêng & Vector riêng bằng Lũy thừa + Thương Rayleigh", "prompt": "Cho <code>A = [2 1; 1 3]</code>, vector đầu <code>v = [1; 1]</code>. Dùng <strong>Phương pháp Lũy thừa</strong> (25 bước) và <strong>Thương Rayleigh</strong> <code>lambda = (v'*A*v)/(v'*v)</code> để tìm trị riêng trội và vector riêng.", "tip": "Mỗi bước tính <code>w = A * v; v = w / norm(w);</code> rồi cuối cùng tính <code>lambda = (v'*A*v)/(v'*v)</code>.", "starter": "clc; clear;\n% Bai 1 (C2.4): Phuong phap Luy thua & Thuong Rayleigh\nA = [2 1; 1 3];\nv = [1; 1];\n\n% >> Tu viet vong lap Power method & Thuong Rayleigh ben duoi:\n", "solution": "clc; clear;\nA = [2 1; 1 3];\nv = [1; 1];\nfor k = 1:25\n    w = A * v;\n    v = w / norm(w);\nend\nlambda = (v' * A * v) / (v' * v);\nfprintf('Tri rieng troi lambda = %.6f\\n', lambda);\nfprintf('Vector rieng v = [%.4f; %.4f]\\n', v(1), v(2));", "check": {"label": "Trị riêng trội λ ≈ 3.618034", "targets": [3.618034], "tol": 0.001}}, {"id": "b1_c3_lagrange", "chapter": 3, "title": "C3.1 — Nội suy đa thức Lagrange", "prompt": "Cho bảng số liệu <code>X = [0 1 2 4]</code>, <code>Y = [1 3 9 29]</code>. Dùng <strong>Nội suy Lagrange</strong> tính giá trị tại <code>x_eval = 3</code>.", "tip": "2 vòng lặp lồng nhau: với mỗi <code>i = 1:n</code>, tính tích <code>L = L * (x_eval - X(j))/(X(i) - X(j))</code> với mọi <code>j ~= i</code>, rồi cộng <code>P = P + Y(i)*L</code>.", "starter": "clc; clear;\n% Bai 1 (C3.1): Noi suy da thuc Lagrange tai x_eval = 3\nX = [0 1 2 4];\nY = [1 3 9 29];\nx_eval = 3;\n\n% >> Tu viet code noi suy Lagrange ben duoi:\n", "solution": "clc; clear;\nX = [0 1 2 4];\nY = [1 3 9 29];\nx_eval = 3;\nn = length(X);\nP = 0;\nfor i = 1:n\n    L = 1;\n    for j = 1:n\n        if j ~= i\n            L = L * (x_eval - X(j)) / (X(i) - X(j));\n        end\n    end\n    P = P + Y(i) * L;\nend\nfprintf('Lagrange P(3) = %.4f\\n', P);", "check": {"label": "Giá trị P(3) = 18", "targets": [18.0], "tol": 0.001}}, {"id": "b1_c3_newton", "chapter": 3, "title": "C3.2 — Nội suy đa thức Newton (Bảng sai phân chia)", "prompt": "Cùng bảng <code>X = [0 1 2 4]</code>, <code>Y = [1 3 9 29]</code>. Lập <strong>Bảng sai phân chia</strong> <code>F</code> và tính <code>P(3)</code> theo công thức Newton.", "tip": "Cột 1 là <code>Y'</code>. Với <code>j = 2:n</code>, <code>i = j:n</code>: <code>F(i,j) = (F(i,j-1)-F(i-1,j-1))/(X(i)-X(i-j+1))</code>. Hệ số nằm trên <code>diag(F)</code>.", "starter": "clc; clear;\n% Bai 1 (C3.2): Noi suy Newton (bang sai phan chia) tai x_eval = 3\nX = [0 1 2 4];\nY = [1 3 9 29];\nx_eval = 3;\n\n% >> Tu viet code bang sai phan chia & tinh P(3) ben duoi:\n", "solution": "clc; clear;\nX = [0 1 2 4];\nY = [1 3 9 29];\nx_eval = 3;\nn = length(X);\nF = zeros(n, n);\nF(:, 1) = Y';\nfor j = 2:n\n    for i = j:n\n        F(i, j) = (F(i, j-1) - F(i-1, j-1)) / (X(i) - X(i-j+1));\n    end\nend\na = diag(F);\nP = a(1);\nN = 1;\nfor i = 2:n\n    N = N * (x_eval - X(i-1));\n    P = P + a(i) * N;\nend\nfprintf('Newton P(3) = %.4f\\n', P);", "check": {"label": "Giá trị P(3) = 18", "targets": [18.0], "tol": 0.001}}, {"id": "b1_c4_trap", "chapter": 4, "title": "C4.1 — Tích phân 1 lớp bằng Công thức Hình thang", "prompt": "Tính gần đúng tích phân <code>I = ∫<sub>0</sub><sup>1</sup> e<sup>−x²</sup> dx</code> bằng <strong>Công thức Hình thang</strong> với <code>N = 100</code> đoạn.", "tip": "<code>h = (b - a)/N; x = a:h:b; y = f(x); I = h*(0.5*y(1) + sum(y(2:N)) + 0.5*y(N+1));</code>", "starter": "clc; clear;\n% Bai 1 (C4.1): Tich phan I = int_0^1 exp(-x^2) dx bang Hinh thang (N = 100)\nf = @(x) exp(-x.^2);\na = 0; b = 1; N = 100;\n\n% >> Tu viet cong thuc Hinh thang ben duoi:\n", "solution": "clc; clear;\nf = @(x) exp(-x.^2);\na = 0; b = 1; N = 100;\nh = (b - a) / N;\nx = a:h:b;\ny = f(x);\nI_trap = h * (0.5*y(1) + sum(y(2:N)) + 0.5*y(N+1));\nfprintf('Hinh thang I = %.6f\\n', I_trap);", "check": {"label": "Tích phân I ≈ 0.746818", "targets": [0.746818], "tol": 0.001}}, {"id": "b1_c4_simpson13", "chapter": 4, "title": "C4.2 — Tích phân 1 lớp bằng Công thức Simpson 1/3", "prompt": "Tính <code>I = ∫<sub>0</sub><sup>1</sup> e<sup>−x²</sup> dx</code> bằng <strong>Công thức Simpson 1/3</strong> với <code>N = 20</code> đoạn (chú ý <code>N</code> phải chẵn).", "tip": "Trong MATLAB (chỉ số từ 1): <code>y(2:2:N)</code> là các mốc lẻ toán học (nhân 4), <code>y(3:2:N-1)</code> là các mốc chẵn (nhân 2).", "starter": "clc; clear;\n% Bai 1 (C4.2): Tich phan I = int_0^1 exp(-x^2) dx bang Simpson 1/3 (N = 20)\nf = @(x) exp(-x.^2);\na = 0; b = 1; N = 20;\n\n% >> Tu viet cong thuc Simpson 1/3 ben duoi:\n", "solution": "clc; clear;\nf = @(x) exp(-x.^2);\na = 0; b = 1; N = 20;\nh = (b - a) / N;\nx = a:h:b;\ny = f(x);\nI_s13 = (h/3) * (y(1) + 4*sum(y(2:2:N)) + 2*sum(y(3:2:N-1)) + y(N+1));\nfprintf('Simpson 1/3 I = %.8f\\n', I_s13);", "check": {"label": "Tích phân I ≈ 0.74682413", "targets": [0.74682413], "tol": 0.0001}}, {"id": "b1_c4_mc1d", "chapter": 4, "title": "C4.3 — Tích phân 1 lớp bằng Monte-Carlo lấy mẫu đều", "prompt": "Tính <code>I = ∫<sub>0</sub><sup>1</sup> e<sup>−x²</sup> dx</code> bằng <strong>Monte-Carlo 1D</strong> với <code>N = 30000</code> điểm ngẫu nhiên.", "tip": "<code>x = a + (b - a)*rand(1, N); I = (b - a)*mean(f(x));</code>", "starter": "clc; clear;\n% Bai 1 (C4.3): Tich phan I = int_0^1 exp(-x^2) dx bang Monte-Carlo (N = 30000)\nf = @(x) exp(-x.^2);\na = 0; b = 1; N = 30000;\n\n% >> Tu viet cong thuc Monte-Carlo 1D ben duoi:\n", "solution": "clc; clear;\nf = @(x) exp(-x.^2);\na = 0; b = 1; N = 30000;\nx = a + (b - a) * rand(1, N);\nI_mc = (b - a) * mean(f(x));\nfprintf('Monte-Carlo 1D I = %.5f\\n', I_mc);", "check": {"label": "Tích phân I ≈ 0.7468 (dao động ±0.02)", "targets": [0.7468], "tol": 0.02}}, {"id": "b1_c5_euler", "chapter": 5, "title": "C5.1 — PTVP cấp 1 bằng Phương pháp Euler", "prompt": "Giải <code>y' = −2y + t</code>, <code>y(0) = 1</code> trên đoạn <code>[0, 2]</code> với bước <code>h = 0.2</code> bằng <strong>Phương pháp Euler</strong>. In ra <code>y(end)</code>.", "tip": "Luôn viết <code>y = zeros(size(t));</code> <strong>trước</strong> rồi mới gán <code>y(1) = 1;</code>! Vòng lặp chạy <code>n = 1 : length(t) - 1</code>.", "starter": "clc; clear;\n% Bai 1 (C5.1): Giai y' = -2y + t, y(0) = 1 tren [0, 2] (h = 0.2) bang Euler\nf = @(t, y) -2*y + t;\nh = 0.2; t = 0:h:2;\n\n% >> Tu viet vong lap Euler ben duoi:\n", "solution": "clc; clear;\nf = @(t, y) -2*y + t;\nh = 0.2; t = 0:h:2;\ny = zeros(size(t));\ny(1) = 1;\nfor n = 1:length(t)-1\n    y(n+1) = y(n) + h * f(t(n), y(n));\nend\nfprintf('Euler y(2) = %.6f\\n', y(end));", "check": {"label": "Euler (h = 0.2) cho y(2) = 0.757558", "targets": [0.757558], "tol": 0.001}}, {"id": "b1_c5_heun", "chapter": 5, "title": "C5.2 — PTVP cấp 1 bằng Phương pháp Heun", "prompt": "Giải <code>y' = −2y + t</code>, <code>y(0) = 1</code> trên đoạn <code>[0, 2]</code> với bước <code>h = 0.2</code> bằng <strong>Phương pháp Heun</strong>. In ra <code>y(end)</code>.", "tip": "<code>k1 = f(t(n), y(n)); y_pred = y(n) + h*k1; k2 = f(t(n+1), y_pred); y(n+1) = y(n) + (h/2)*(k1 + k2);</code>", "starter": "clc; clear;\n% Bai 1 (C5.2): Giai y' = -2y + t, y(0) = 1 tren [0, 2] (h = 0.2) bang Heun\nf = @(t, y) -2*y + t;\nh = 0.2; t = 0:h:2;\n\n% >> Tu viet vong lap Heun ben duoi:\n", "solution": "clc; clear;\nf = @(t, y) -2*y + t;\nh = 0.2; t = 0:h:2;\ny = zeros(size(t));\ny(1) = 1;\nfor n = 1:length(t)-1\n    k1 = f(t(n), y(n));\n    y_pred = y(n) + h * k1;\n    k2 = f(t(n+1), y_pred);\n    y(n+1) = y(n) + (h/2) * (k1 + k2);\nend\nfprintf('Heun y(2) = %.6f\\n', y(end));", "check": {"label": "Heun (h = 0.2) cho y(2) = 0.776424", "targets": [0.776424], "tol": 0.001}}];
+    const EXAM_DRAFT_KEY = "pps_exam_b1_drafts_v1";
+    const EXAM_PASS_KEY = "pps_exam_b1_pass_v1";
+    let examDrafts = {}, examPassed = {};
+    try { examDrafts = JSON.parse(localStorage.getItem(EXAM_DRAFT_KEY) || "{}") || {}; } catch (e) {}
+    try { examPassed = JSON.parse(localStorage.getItem(EXAM_PASS_KEY) || "{}") || {}; } catch (e) {}
+
+    const examListEl = document.getElementById("exam-b1-list");
+    const examScoreEl = document.getElementById("exam-b1-score");
+    const examProgEl = document.getElementById("exam-b1-progress");
+    const examFilterBar = document.getElementById("exam-b1-filters");
+    let examActiveChap = "ALL";
+
+    function updateExamProgress() {
+      const done = EXAM_B1.filter((it) => examPassed[it.id]).length;
+      examScoreEl.textContent = `Đã qua: ${done} / ${EXAM_B1.length} dạng`;
+      examProgEl.style.width = (EXAM_B1.length ? (done / EXAM_B1.length) * 100 : 0) + "%";
+    }
+
+    function renderExamBai1() {
+      examListEl.innerHTML = "";
+      EXAM_B1.forEach((item) => {
+        const card = document.createElement("article");
+        const passed = !!examPassed[item.id];
+        card.className = "exam-card" + (passed ? " passed" : "");
+        card.dataset.chapter = String(item.chapter);
+        if (examActiveChap !== "ALL" && String(item.chapter) !== examActiveChap) card.classList.add("hidden");
+
+        card.innerHTML = `
+          <div class="exam-card-top">
+            <div>
+              <span class="quiz-tag chap">Chương 0${item.chapter}</span>
+              <span class="quiz-tag">Bài 1 (5đ)</span>
+            </div>
+            <span class="exam-pass-badge">${passed ? "✅ Đã qua" : "⬜ Chưa hoàn thành"}</span>
+          </div>
+          <h3 style="margin:2px 0 6px; font-size:1.06rem; color:var(--ink);">${item.title}</h3>
+          <div class="exam-prompt">${item.prompt}</div>
+          <div class="exam-tip">💡 <strong>Gợi ý phòng thi:</strong> ${item.tip}</div>
+        `;
+
+        const wrap = document.createElement("div");
+        wrap.className = "code-wrap";
+        const bar = document.createElement("div");
+        bar.className = "code-toolbar";
+        bar.innerHTML = `
+          <div class="ide-title-left">
+            <span class="ide-dots"><span></span><span></span><span></span></span>
+            <span class="ide-tab-pill">Ctrl+Enter để chạy &amp; chấm</span>
+          </div>
+          <div class="btn-row" style="gap:6px;">
+            <button type="button" class="code-action-btn run-btn exb1-run">▶ Chạy &amp; Chấm</button>
+            <button type="button" class="code-action-btn exb1-fmt">✨ Căn lề</button>
+            <button type="button" class="code-action-btn exb1-ans" style="background:#b45309;border-color:#d97706;color:#fff;">💡 Xem đáp án</button>
+            <button type="button" class="code-action-btn exb1-rst">↺ Làm lại</button>
+          </div>`;
+
+        const shell = document.createElement("div");
+        shell.className = "mini-ide-shell";
+        const gutter = document.createElement("div");
+        gutter.className = "ide-gutter";
+        const layer = document.createElement("div");
+        layer.className = "ide-code-layer";
+        const hl = document.createElement("pre");
+        hl.className = "ide-highlight";
+        hl.setAttribute("aria-hidden", "true");
+        const ta = document.createElement("textarea");
+        ta.className = "ide-editor";
+        ta.spellcheck = false;
+        ta.value = typeof examDrafts[item.id] === "string" ? examDrafts[item.id] : item.starter;
+
+        layer.appendChild(hl);
+        layer.appendChild(ta);
+        shell.appendChild(gutter);
+        shell.appendChild(layer);
+
+        function syncExamEd() {
+          const r = renderMatlabHighlight(ta.value);
+          gutter.innerHTML = r.gutter;
+          hl.innerHTML = r.html;
+          const pxH = Math.min(Math.max(r.lineCount * 21 + 28, 145), 340);
+          shell.style.height = pxH + "px";
+          hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; gutter.scrollTop = ta.scrollTop;
+        }
+        ta.addEventListener("scroll", () => {
+          hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; gutter.scrollTop = ta.scrollTop;
+        });
+
+        const resBox = document.createElement("div");
+        resBox.className = "ex-result hidden";
+        resBox.innerHTML = `
+          <div class="ex-res-grid">
+            <div class="ex-res-pane">
+              <div class="ex-res-head"><span>&gt;&gt; Command Window</span><span class="ex-res-time"></span></div>
+              <pre class="ex-res-out"></pre>
+            </div>
+            <div class="ex-res-pane ex-plot-pane hidden">
+              <div class="ex-res-head"><span>📈 Đồ thị</span><span class="ex-res-pinfo"></span></div>
+              <canvas class="ex-res-canvas"></canvas>
+            </div>
+          </div>
+          <div class="lab-check-box" style="margin-top:10px; border-radius:10px;"></div>`;
+
+        function runExamItem() {
+          const t0 = performance.now();
+          const res = window.runMatlab(ta.value);
+          const dt = (performance.now() - t0).toFixed(1);
+          resBox.classList.remove("hidden");
+          resBox.querySelector(".ex-res-time").textContent = `${dt} ms`;
+          const outEl = resBox.querySelector(".ex-res-out");
+          const chkEl = resBox.querySelector(".lab-check-box");
+
+          if (res.ok) {
+            outEl.classList.remove("has-error");
+            outEl.textContent = res.output ? res.output : "(Thực thi thành công — không có kết quả in ra)";
+          } else {
+            outEl.classList.add("has-error");
+            outEl.textContent = (res.output ? res.output + "\n\n" : "") + "Lỗi MATLAB: " + res.error;
+          }
+
+          const plotPane = resBox.querySelector(".ex-plot-pane");
+          if (res.plots && res.plots.length) {
+            plotPane.classList.remove("hidden");
+            requestAnimationFrame(() => renderPlotsToCanvas(resBox.querySelector(".ex-res-canvas"), res.plots, resBox.querySelector(".ex-res-pinfo")));
+          } else {
+            plotPane.classList.add("hidden");
+          }
+
+          if (!res.ok) {
+            chkEl.className = "lab-check-box show fail";
+            chkEl.innerHTML = `<strong>❌ Chưa thể chấm:</strong> Hãy sửa lỗi ở trên rồi chạy lại!`;
+            return;
+          }
+          const nums = collectUserNumbers(res);
+          if (!nums.length) {
+            chkEl.className = "lab-check-box show warn";
+            chkEl.innerHTML = `<strong>⚠️ Chưa thấy kết quả in ra:</strong> Hãy dùng <code>fprintf(...)</code> hoặc bỏ dấu <code>;</code> ở biến đáp án!`;
+            return;
+          }
+          const details = item.check.targets.map((target) => {
+            let best = nums[0], bestErr = Math.abs(nums[0] - target);
+            for (let i = 1; i < nums.length; i++) {
+              const err = Math.abs(nums[i] - target);
+              if (err < bestErr) { bestErr = err; best = nums[i]; }
+            }
+            return { target, best, bestErr, ok: bestErr <= item.check.tol };
+          });
+          const ok = details.every((d) => d.ok);
+          chkEl.className = "lab-check-box show " + (ok ? "pass" : "fail");
+          chkEl.innerHTML = (ok ? `<strong>🎯 CHÍNH XÁC! Bạn đã vượt qua dạng này!</strong>` : `<strong>❌ CHƯA KHỚP ĐÁP ÁN!</strong>`)
+            + ` <span style="opacity:.9;">(${item.check.label})</span>`
+            + `<div class="lab-check-grid">`
+            + `<div class="lab-check-metric">🖥️ Máy tính: <strong>${details.map((d) => Number(d.target.toFixed(6))).join(", ")}</strong></div>`
+            + `<div class="lab-check-metric">👨‍💻 Bạn code: <strong>${details.map((d) => Number(d.best.toFixed(6))).join(", ")}</strong></div>`
+            + `<div class="lab-check-metric">📏 Sai lệch: <strong>${Math.max(...details.map((d) => d.bestErr)).toExponential(2)}</strong></div>`
+            + `</div>`;
+
+          if (ok) {
+            examPassed[item.id] = true;
+            try { localStorage.setItem(EXAM_PASS_KEY, JSON.stringify(examPassed)); } catch (e) {}
+            card.classList.add("passed");
+            card.querySelector(".exam-pass-badge").textContent = "✅ Đã qua";
+            updateExamProgress();
+          }
+        }
+
+        bar.querySelector(".exb1-run").addEventListener("click", runExamItem);
+        bar.querySelector(".exb1-fmt").addEventListener("click", () => {
+          ta.value = formatMatlabCode(ta.value);
+          syncExamEd();
+          examDrafts[item.id] = ta.value;
+          try { localStorage.setItem(EXAM_DRAFT_KEY, JSON.stringify(examDrafts)); } catch (e) {}
+        });
+        bar.querySelector(".exb1-ans").addEventListener("click", () => {
+          ta.value = item.solution;
+          syncExamEd();
+          runExamItem();
+        });
+        bar.querySelector(".exb1-rst").addEventListener("click", () => {
+          delete examDrafts[item.id];
+          try { localStorage.setItem(EXAM_DRAFT_KEY, JSON.stringify(examDrafts)); } catch (e) {}
+          ta.value = item.starter;
+          syncExamEd();
+          resBox.classList.add("hidden");
+        });
+
+        attachSmartMatlabEditing(ta, () => {
+          syncExamEd();
+          examDrafts[item.id] = ta.value;
+          try { localStorage.setItem(EXAM_DRAFT_KEY, JSON.stringify(examDrafts)); } catch (e) {}
+        }, runExamItem);
+
+        wrap.appendChild(bar);
+        wrap.appendChild(shell);
+        wrap.appendChild(resBox);
+        card.appendChild(wrap);
+        examListEl.appendChild(card);
+        syncExamEd();
+      });
+      updateExamProgress();
+    }
+
+    examFilterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".ex-pill");
+      if (!btn) return;
+      examActiveChap = btn.dataset.echap;
+      examFilterBar.querySelectorAll(".ex-pill").forEach((b) => b.classList.toggle("active", b === btn));
+      examListEl.querySelectorAll(".exam-card").forEach((c) => {
+        const show = examActiveChap === "ALL" || c.dataset.chapter === examActiveChap;
+        c.classList.toggle("hidden", !show);
+      });
+    });
+    document.getElementById("exam-b1-reset-all").addEventListener("click", () => {
+      examPassed = {}; examDrafts = {};
+      try { localStorage.removeItem(EXAM_PASS_KEY); localStorage.removeItem(EXAM_DRAFT_KEY); } catch (e) {}
+      renderExamBai1();
+    });
+    renderExamBai1();
 
     // ---- MASTER QUIZ (134 QUESTIONS) ----
 const ALL_QUESTIONS = [
